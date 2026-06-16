@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mr. Na3san — Full Stack Developer, Node.js Expert & Open Source Creator" />
+  <meta name="theme-color" content="#050510" />
+  <title>Mr. Na3san — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'TitleFont';
+      src: url('fonts/rb.ttf') format('truetype');
+      font-weight: bold; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'BodyFont';
+      src: url('fonts/cpb.ttf') format('truetype');
+      font-weight: bold; font-style: normal; font-display: swap;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg:#06060f; --bg2:#0b0b1e; --bg3:#0f0f2a;
+      --cyan:#00e5ff; --cyan-d:#00b4cc;
+      --purple:#a855f7; --purple-d:#7c3aed;
+      --pink:#ec4899; --green:#10b981; --amber:#f59e0b;
+      --text:#e2e8f0; --dim:#94a3b8; --muted:#475569;
+      --glass:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.07);
+      --r:14px; --r-lg:22px; --ease:cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior:smooth; overflow-x:hidden; overscroll-behavior-x:none; }
+    body { background:var(--bg); color:var(--text); font-family:'BodyFont','Courier New',monospace; overflow-x:hidden; overscroll-behavior-x:none; cursor:none; line-height:1.7; max-width:100vw; }
+    body[dir="rtl"] { cursor:auto; }
+    h1,h2,h3,h4,h5,.tf { font-family:'TitleFont','Arial Black',sans-serif; }
+    body[dir="rtl"] h1[data-i18n],
+    body[dir="rtl"] h2[data-i18n],
+    body[dir="rtl"] h3[data-i18n],
+    body[dir="rtl"] .stitle,
+    body[dir="rtl"] .h-name { font-family:'Cairo',sans-serif; font-weight:700; }
+    body[dir="rtl"] p[data-i18n],
+    body[dir="rtl"] span[data-i18n],
+    body[dir="rtl"] div[data-i18n],
+    body[dir="rtl"] a[data-i18n],
+    body[dir="rtl"] li > span[data-i18n],
+    body[dir="rtl"] .h-bio,
+    body[dir="rtl"] .oss-desc,
+    body[dir="rtl"] .ssub,
+    body[dir="rtl"] .about-text p,
+    body[dir="rtl"] .about-hl,
+    body[dir="rtl"] .tl-desc,
+    body[dir="rtl"] .proj-desc,
+    body[dir="rtl"] .prin-txt,
+    body[dir="rtl"] .fl li span { font-family:'Cairo',sans-serif; font-weight:400; }
+    #langLbl { font-family:'Cairo',sans-serif; }
+    ::selection { background:rgba(0,229,255,0.2); color:#fff; }
+    ::-webkit-scrollbar { width:3px; }
+    ::-webkit-scrollbar-track { background:var(--bg); }
+    ::-webkit-scrollbar-thumb { background:linear-gradient(var(--cyan),var(--purple)); border-radius:2px; }
+    a { text-decoration:none; color:inherit; }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+    @media (pointer:coarse) { body { cursor:auto; } .cursor,.cursor-ring { display:none!important; } }
+    .cursor, .cursor-ring { position:fixed; pointer-events:none; z-index:9999; border-radius:50%; transform:translate(-50%,-50%); }
+    .cursor { width:7px; height:7px; background:var(--cyan); mix-blend-mode:screen; transition:width .15s,height .15s,background .15s; }
+    .cursor-ring { width:34px; height:34px; border:1px solid rgba(0,229,255,.45); transition:width .25s,height .25s,border-color .25s; }
+    .cursor.big { width:12px; height:12px; background:var(--purple); }
+    .cursor-ring.big { width:52px; height:52px; border-color:rgba(168,85,247,.55); }
+    .mglow { position:fixed; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle,rgba(0,229,255,.05) 0%,transparent 70%); pointer-events:none; z-index:0; transform:translate(-50%,-50%); }
+    .grid-ov { position:fixed; inset:0; pointer-events:none; z-index:0; background-image:linear-gradient(rgba(0,229,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.018) 1px,transparent 1px); background-size:64px 64px; }
+    #pc { position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.45; }
+    .blob { position:absolute; border-radius:50%; pointer-events:none; filter:blur(70px); animation:bfloat 14s ease-in-out infinite alternate; }
+    .blob-c { background:radial-gradient(circle,rgba(0,229,255,.18),transparent 70%); }
+    .blob-p { background:radial-gradient(circle,rgba(168,85,247,.16),transparent 70%); }
+    .blob-k { background:radial-gradient(circle,rgba(236,72,153,.1),transparent 70%); }
+    @keyframes bfloat { from{transform:translate(0,0) scale(1);} to{transform:translate(28px,-24px) scale(1.07);} }
+    section { position:relative; z-index:1; padding:clamp(70px,10vw,130px) clamp(20px,5vw,72px); }
+    .mw { max-width:1180px; margin:0 auto; }
+    .r { opacity:0; transform:translateY(32px); transition:opacity .75s var(--ease),transform .75s var(--ease); }
+    .r.on { opacity:1; transform:translateY(0); }
+    .r.d1{transition-delay:.08s} .r.d2{transition-delay:.16s} .r.d3{transition-delay:.24s} .r.d4{transition-delay:.32s} .r.d5{transition-delay:.40s}
+    @keyframes hup { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:none;} }
+    .ha { opacity:0; animation:hup .75s var(--ease) forwards; }
+    .ha1{animation-delay:.04s} .ha2{animation-delay:.14s} .ha3{animation-delay:.26s} .ha4{animation-delay:.38s} .ha5{animation-delay:.50s}
+    .slabel { font-size:.68rem; letter-spacing:.32em; text-transform:uppercase; color:var(--cyan); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+    .slabel::before { content:''; width:28px; height:1px; background:var(--cyan); opacity:.7; }
+    [dir="rtl"] .slabel::before { display:none; }
+    [dir="rtl"] .slabel::after { content:''; width:28px; height:1px; background:var(--cyan); opacity:.7; }
+    .stitle { font-size:clamp(1.9rem,4.5vw,3.8rem); line-height:1.1; margin-bottom:18px; background:linear-gradient(135deg,#fff 0%,var(--dim) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .ssub { font-size:clamp(.85rem,1.3vw,1rem); color:var(--dim); max-width:540px; line-height:1.85; }
+    .sep { height:1px; background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent); opacity:.15; border:none; margin:0; }
+    .gc { background:var(--glass); border:1px solid var(--border); border-radius:var(--r); transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease); }
+    .gc:hover { transform:translateY(-6px); border-color:rgba(0,229,255,.18); box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 40px rgba(0,229,255,.06); }
+    .btn { display:inline-flex; align-items:center; gap:9px; padding:13px 28px; border-radius:8px; border:none; cursor:pointer; font-family:'BodyFont','Courier New',monospace; font-size:.8rem; letter-spacing:.09em; text-transform:uppercase; position:relative; overflow:hidden; transition:transform .3s var(--ease),box-shadow .3s var(--ease); }
+    body[dir="rtl"] .btn { font-family:'Cairo',sans-serif; }
+    .btn::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,.08); transform:translateX(-100%); transition:transform .4s var(--ease); }
+    .btn:hover::before { transform:translateX(0); }
+    .btn-p { background:linear-gradient(135deg,var(--cyan-d),var(--purple-d)); color:#fff; box-shadow:0 0 28px rgba(0,229,255,.18); }
+    .btn-p:hover { transform:translateY(-2px); box-shadow:0 0 44px rgba(0,229,255,.32),0 4px 20px rgba(0,0,0,.4); }
+    .btn-g { background:var(--glass); border:1px solid var(--border); color:var(--text); }
+    .btn-g:hover { border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px); box-shadow:0 0 20px rgba(0,229,255,.1); }
+    .btn-sm { padding:9px 20px; font-size:.74rem; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:1000; padding:18px clamp(20px,5vw,48px); display:flex; align-items:center; justify-content:space-between; background:rgba(6,6,15,.5); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); transition:background .3s var(--ease); }
+    nav.scrolled { background:rgba(6,6,15,.88); border-bottom-color:rgba(0,229,255,.1); }
+    .n-logo { font-family:'TitleFont','Arial Black',sans-serif; font-size:1.35rem; background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:.06em; }
+    body[dir="rtl"] .n-logo { font-family:'Cairo',sans-serif; font-weight:700; }
+    .n-links { display:flex; gap:28px; list-style:none; align-items:center; }
+    .n-links a { font-size:.75rem; color:var(--dim); letter-spacing:.12em; text-transform:uppercase; position:relative; transition:color .3s; }
+    .n-links a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px; background:var(--cyan); transition:width .3s; }
+    .n-links a:hover { color:var(--cyan); }
+    .n-links a:hover::after { width:100%; }
+    .lang-btn { display:flex; align-items:center; gap:8px; background:var(--glass); border:1px solid var(--border); color:var(--dim); padding:6px 15px; border-radius:99px; font-family:'BodyFont','Courier New',monospace; font-size:.73rem; letter-spacing:.09em; cursor:pointer; transition:border-color .3s,color .3s,box-shadow .3s; }
+    body[dir="rtl"] .lang-btn { font-family:'Cairo',sans-serif; }
+    .lang-btn:hover { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 14px rgba(0,229,255,.12); }
+    .hbg { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hbg span { display:block; width:22px; height:2px; background:var(--dim); border-radius:2px; transition:all .3s; }
+    .hbg.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hbg.open span:nth-child(2) { opacity:0; }
+    .hbg.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mob-menu { display:none; position:fixed; top:68px; left:0; right:0; background:rgba(8,8,24,.97); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); padding:22px clamp(20px,5vw,48px); flex-direction:column; gap:18px; z-index:999; }
+    .mob-menu.open { display:flex; }
+    .mob-menu a { color:var(--dim); font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; padding:8px 0; border-bottom:1px solid var(--border); transition:color .3s; }
+    .mob-menu a:hover { color:var(--cyan); }
+    .n-right { display:flex; align-items:center; gap:14px; }
+    @media(max-width:860px){ .n-links{display:none;} .hbg{display:flex;} nav{padding:16px 20px;} }
+    #hero { min-height:100vh; display:flex; align-items:center; padding-top:90px; overflow:hidden; }
+    .hero-inner { max-width:1180px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr auto; gap:56px; align-items:center; }
+    .h-greet { font-size:.75rem; letter-spacing:.28em; text-transform:uppercase; color:var(--cyan); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+    .h-greet::before { content:''; width:36px; height:1px; background:var(--cyan); }
+    [dir="rtl"] .h-greet::before { display:none; }
+    [dir="rtl"] .h-greet::after { content:''; width:36px; height:1px; background:var(--cyan); }
+    .h-name { font-size:clamp(2.8rem,7.5vw,6.5rem); line-height:1; letter-spacing:-.02em; margin-bottom:14px; background:linear-gradient(135deg,#fff 0%,var(--cyan) 50%,var(--purple) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 36px rgba(0,229,255,.18)); }
+    .h-type { height:48px; margin-bottom:26px; display:flex; align-items:center; gap:10px; }
+    .h-pre { font-size:clamp(.9rem,2vw,1.3rem); color:var(--dim); }
+    .h-txt { font-family:'TitleFont','Arial Black',sans-serif; font-size:clamp(.9rem,2vw,1.3rem); color:var(--cyan); border-right:2px solid var(--cyan); padding-right:3px; animation:blink .8s step-end infinite; }
+    body[dir="rtl"] .h-txt { font-family:'Cairo',sans-serif; border-right:none; border-left:2px solid var(--cyan); padding-right:0; padding-left:3px; }
+    @keyframes blink { 0%,100%{border-color:var(--cyan);} 50%{border-color:transparent;} }
+    .h-bio { font-size:clamp(.85rem,1.3vw,1rem); color:var(--dim); line-height:1.9; max-width:520px; margin-bottom:36px; }
+    .h-cta { display:flex; gap:14px; flex-wrap:wrap; }
+    .scroll-ind { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:7px; color:var(--muted); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; animation:sind 2.5s ease-in-out infinite; }
+    .scroll-ind .sarr { width:1px; height:38px; background:linear-gradient(to bottom,var(--cyan),transparent); }
+    @keyframes sind { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+    .av-wrap { position:relative; width:300px; height:300px; flex-shrink:0; }
+    .av-ring1 { position:absolute; inset:-18px; border-radius:50%; border:1px solid rgba(0,229,255,.14); animation:rspin 20s linear infinite; }
+    .av-ring1::before { content:''; position:absolute; top:-3px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
+    .av-ring2 { position:absolute; inset:-7px; border-radius:50%; border:1px solid rgba(168,85,247,.18); animation:rspin 13s linear infinite reverse; }
+    .av-ring2::before { content:''; position:absolute; bottom:-3px; left:50%; transform:translateX(-50%); width:5px; height:5px; border-radius:50%; background:var(--purple); box-shadow:0 0 8px var(--purple); }
+    @keyframes rspin { to{transform:rotate(360deg);} }
+    .av-frame { width:100%; height:100%; border-radius:50%; overflow:hidden; border:2px solid rgba(0,229,255,.28); box-shadow:0 0 0 4px rgba(0,229,255,.04),0 0 56px rgba(0,229,255,.18),0 0 100px rgba(168,85,247,.08); position:relative; }
+    .av-frame::after { content:''; position:absolute; inset:0; border-radius:50%; background:linear-gradient(135deg,rgba(0,229,255,.07) 0%,transparent 50%,rgba(168,85,247,.07) 100%); }
+    .av-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .av-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--bg3),var(--bg2)); }
+    .av-tag { position:absolute; background:rgba(8,8,30,.9); border:1px solid var(--border); backdrop-filter:blur(10px); border-radius:10px; padding:7px 13px; font-size:.68rem; letter-spacing:.07em; white-space:nowrap; display:flex; align-items:center; gap:7px; }
+    .av-tag.t1 { top:18px; right:-38px; border-color:rgba(0,229,255,.22); color:var(--cyan); animation:tfloat 4s ease-in-out infinite; }
+    .av-tag.t2 { bottom:28px; left:-46px; border-color:rgba(168,85,247,.22); color:var(--purple); animation:tfloat 4s ease-in-out infinite 2s; }
+    @keyframes tfloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+    @media(max-width:860px) { .hero-inner{grid-template-columns:1fr;text-align:center;justify-items:center;} .av-wrap{width:230px;height:230px;margin-top:20px;order:-1;} .h-greet,.h-cta{justify-content:center;} .h-bio{margin:0 auto 36px;} .av-tag.t1{right:-12px;} .av-tag.t2{left:-12px;} [dir="rtl"] .h-greet{justify-content:center;} }
+    @media(max-width:480px) { .av-tag{display:none;} }
+    #about { background:linear-gradient(to bottom,transparent,rgba(11,11,30,.5),transparent); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; margin-top:52px; }
+    .about-text p { color:var(--dim); line-height:1.95; margin-bottom:18px; font-size:clamp(.84rem,1.2vw,.98rem); }
+    .about-hl { border-left:2px solid var(--cyan); padding-left:18px; margin:28px 0; font-style:italic; font-size:clamp(.95rem,1.5vw,1.1rem); color:var(--text); }
+    [dir="rtl"] .about-hl { border-left:none; border-right:2px solid var(--cyan); padding-left:0; padding-right:18px; }
+    .stats-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .stat-c { background:var(--glass); border:1px solid var(--border); border-radius:var(--r); padding:22px; text-align:center; transition:all .35s var(--ease); }
+    .stat-c:hover { border-color:rgba(0,229,255,.2); transform:translateY(-4px); box-shadow:0 0 36px rgba(0,229,255,.06); }
+    .stat-n { font-family:'TitleFont','Arial Black',sans-serif; font-size:clamp(1.8rem,3.5vw,2.6rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; }
+    .stat-l { font-size:.68rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-top:7px; }
+    @media(max-width:760px) { .about-grid{grid-template-columns:1fr;gap:36px;} }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; margin-top:52px; }
+    .sk { background:var(--glass); border:1px solid var(--border); border-radius:var(--r); padding:28px 18px; text-align:center; position:relative; overflow:hidden; transition:all .4s var(--ease); cursor:default; }
+    .sk::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--sc,var(--cyan)); transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease); }
+    .sk:hover::after { transform:scaleX(1); }
+    .sk:hover { border-color:rgba(255,255,255,.1); transform:translateY(-7px); box-shadow:0 18px 52px rgba(0,0,0,.38),0 0 36px rgba(0,229,255,.04); }
+    .sk-icon { width:48px; height:48px; margin:0 auto 14px; display:block; filter:drop-shadow(0 0 10px var(--sc,rgba(0,229,255,.5))); transition:transform .4s cubic-bezier(.34,1.56,.64,1); }
+    .sk:hover .sk-icon { transform:scale(1.18) rotate(-4deg); }
+    .sk-name { font-family:'TitleFont','Arial Black',sans-serif; font-size:.95rem; color:var(--text); margin-bottom:7px; }
+    body[dir="rtl"] .sk-name { font-family:'Cairo',sans-serif; font-weight:700; }
+    .sk-lv { font-size:.65rem; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; }
+    .sk-orbs { display:flex; justify-content:center; gap:5px; margin-top:12px; }
+    .orb { width:6px; height:6px; border-radius:50%; background:var(--sc,var(--cyan)); opacity:.25; }
+    .orb.on { opacity:1; box-shadow:0 0 5px var(--sc,var(--cyan)); }
+    #projects { background:linear-gradient(to bottom,transparent,rgba(11,11,30,.3),transparent); }
+    .proj-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:26px; margin-top:52px; }
+    .proj-card { background:var(--glass); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; transition:all .4s var(--ease); position:relative; }
+    .proj-card::after { content:''; position:absolute; inset:0; border-radius:var(--r-lg); border:1px solid transparent; background:linear-gradient(135deg,var(--cyan),var(--purple)) border-box; -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0); -webkit-mask-composite:destination-out; mask-composite:exclude; opacity:0; transition:opacity .4s; pointer-events:none; }
+    .proj-card:hover::after { opacity:1; }
+    .proj-card:hover { transform:translateY(-9px); box-shadow:0 28px 72px rgba(0,0,0,.48),0 0 54px rgba(0,229,255,.06); }
+    .proj-banner { height:190px; position:relative; overflow:hidden; }
+    .proj-bg { position:absolute; inset:0; background:var(--pb,linear-gradient(135deg,#050524,#0a0a3a)); transition:transform .6s var(--ease); }
+    .proj-card:hover .proj-bg { transform:scale(1.05); }
+    .proj-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,transparent 40%,rgba(6,6,15,.8)); }
+    .proj-ico { position:absolute; top:50%; left:50%; transform:translate(-50%,-62%); width:56px; height:56px; filter:drop-shadow(0 0 18px var(--pa,rgba(0,229,255,.5))); opacity:.6; transition:all .4s; }
+    .proj-card:hover .proj-ico { transform:translate(-50%,-62%) scale(1.14); opacity:.9; }
+    .proj-tag { position:absolute; top:14px; right:14px; background:rgba(0,0,0,.55); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:6px; padding:4px 9px; font-size:.63rem; color:var(--dim); letter-spacing:.1em; text-transform:uppercase; }
+    [dir="rtl"] .proj-tag { right:auto; left:14px; }
+    .proj-body { padding:26px; }
+    .proj-title { font-size:1.25rem; margin-bottom:9px; color:#fff; }
+    .proj-desc { font-size:.8rem; color:var(--dim); line-height:1.75; margin-bottom:22px; }
+    .proj-foot { display:flex; align-items:center; justify-content:space-between; }
+    .techs { display:flex; gap:7px; flex-wrap:wrap; }
+    .tech { font-size:.62rem; color:var(--cyan); background:rgba(0,229,255,.05); border:1px solid rgba(0,229,255,.14); border-radius:4px; padding:3px 7px; letter-spacing:.07em; }
+    .proj-link { width:36px; height:36px; border-radius:50%; background:var(--glass); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--dim); flex-shrink:0; transition:all .3s; }
+    .proj-link:hover { background:var(--cyan); border-color:var(--cyan); color:#000; box-shadow:0 0 18px rgba(0,229,255,.28); transform:scale(1.1); }
+    .proj-link svg { width:16px; height:16px; }
+    #oss { background:linear-gradient(135deg,rgba(0,229,255,.015) 0%,rgba(168,85,247,.015) 100%); }
+    .oss-card { background:var(--glass); border:1px solid var(--border); border-radius:var(--r-lg); padding:clamp(28px,5vw,52px); position:relative; overflow:hidden; margin-top:44px; }
+    .oss-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent); }
+    .oss-hd { display:flex; align-items:center; gap:18px; margin-bottom:20px; flex-wrap:wrap; }
+    .oss-badge { background:linear-gradient(135deg,var(--cyan-d),var(--purple-d)); padding:5px 15px; border-radius:99px; font-size:.7rem; color:#fff; letter-spacing:.1em; text-transform:uppercase; }
+    .oss-pkg { font-family:'TitleFont','Arial Black',sans-serif; font-size:clamp(1.8rem,4.5vw,3.2rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .oss-desc { color:var(--dim); max-width:660px; line-height:1.9; margin-bottom:30px; font-size:clamp(.84rem,1.2vw,.98rem); }
+    .oss-links { display:flex; gap:13px; flex-wrap:wrap; }
+    .prin-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin-top:52px; }
+    .prin { background:var(--glass); border:1px solid var(--border); border-radius:var(--r); padding:28px; position:relative; overflow:hidden; transition:all .4s var(--ease); }
+    .prin::before { content:''; position:absolute; top:0; left:0; bottom:0; width:2px; background:var(--pc,var(--cyan)); transform:scaleY(0); transform-origin:bottom; transition:transform .4s var(--ease); }
+    [dir="rtl"] .prin::before { left:auto; right:0; }
+    .prin:hover::before { transform:scaleY(1); }
+    .prin:hover { transform:translateX(7px); border-color:rgba(255,255,255,.09); }
+    [dir="rtl"] .prin:hover { transform:translateX(-7px); }
+    .prin-num { font-family:'TitleFont','Arial Black',sans-serif; font-size:2.2rem; color:var(--pc,var(--cyan)); opacity:.14; line-height:1; margin-bottom:10px; }
+    .prin-title { font-size:.95rem; color:#fff; margin-bottom:9px; }
+    .prin-txt { font-size:.8rem; color:var(--dim); line-height:1.82; }
+    #tl { background:linear-gradient(to bottom,transparent,rgba(11,11,30,.3),transparent); }
+    .tl-wrap { position:relative; margin-top:52px; padding-left:38px; }
+    [dir="rtl"] .tl-wrap { padding-left:0; padding-right:38px; }
+    .tl-line { position:absolute; top:0; bottom:0; left:0; width:1px; background:linear-gradient(to bottom,var(--cyan),var(--purple),transparent); opacity:.28; }
+    [dir="rtl"] .tl-line { left:auto; right:0; }
+    .tl-item { position:relative; margin-bottom:44px; padding-left:30px; }
+    [dir="rtl"] .tl-item { padding-left:0; padding-right:30px; }
+    .tl-dot { position:absolute; left:-45px; top:5px; width:11px; height:11px; border-radius:50%; background:var(--cyan); box-shadow:0 0 14px var(--cyan); border:2px solid var(--bg); }
+    [dir="rtl"] .tl-dot { left:auto; right:-45px; }
+    .tl-yr { font-size:.68rem; color:var(--cyan); letter-spacing:.18em; text-transform:uppercase; margin-bottom:7px; }
+    .tl-title { font-size:1.05rem; color:#fff; margin-bottom:7px; }
+    .tl-desc { font-size:.8rem; color:var(--dim); line-height:1.78; }
+    .stack-wrap { display:flex; flex-wrap:wrap; gap:11px; margin-top:44px; align-items:center; }
+    .pill { background:var(--glass); border:1px solid var(--border); border-radius:99px; padding:9px 20px; font-size:.78rem; color:var(--dim); letter-spacing:.07em; transition:all .3s var(--ease); cursor:default; display:flex; align-items:center; gap:7px; }
+    .pill:hover { border-color:var(--pc,var(--cyan)); color:var(--pc,var(--cyan)); transform:translateY(-3px); box-shadow:0 0 16px rgba(0,229,255,.1); }
+    .pill .dot { width:5px; height:5px; border-radius:50%; background:var(--pc,var(--cyan)); }
+    #stats { background:linear-gradient(to bottom,transparent,rgba(11,11,30,.4),transparent); }
+    .ctr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:22px; margin-top:52px; }
+    .ctr-c { background:var(--glass); border:1px solid var(--border); border-radius:var(--r); padding:34px 22px; text-align:center; position:relative; overflow:hidden; transition:all .35s var(--ease); }
+    .ctr-c::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 100%,rgba(0,229,255,.05),transparent 70%); opacity:0; transition:opacity .35s; }
+    .ctr-c:hover::before { opacity:1; }
+    .ctr-c:hover { border-color:rgba(0,229,255,.16); transform:translateY(-5px); box-shadow:0 18px 52px rgba(0,0,0,.28); }
+    .ctr-n { font-family:'TitleFont','Arial Black',sans-serif; font-size:clamp(2.2rem,4.5vw,3.6rem); background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; margin-bottom:10px; }
+    .ctr-l { font-size:.68rem; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; }
+    .focus-grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:44px; }
+    .focus-c { background:var(--glass); border:1px solid var(--border); border-radius:var(--r); padding:26px; transition:all .35s; }
+    .focus-c:hover { border-color:rgba(0,229,255,.13); box-shadow:0 0 36px rgba(0,229,255,.05); transform:translateY(-4px); }
+    .focus-c h3 { font-size:.75rem; letter-spacing:.18em; text-transform:uppercase; color:var(--cyan); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+    .fl { list-style:none; }
+    .fl li { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); font-size:.8rem; color:var(--dim); line-height:1.65; }
+    .fl li:last-child { border-bottom:none; }
+    .fl-ico { flex-shrink:0; margin-top:2px; }
+    @media(max-width:660px) { .focus-grid{grid-template-columns:1fr;} }
+    #qt { background:transparent; }
+    .qt-inner { text-align:center; padding:clamp(36px,7vw,72px) clamp(20px,6vw,90px); }
+    .qt-txt { font-family:'TitleFont','Arial Black',sans-serif; font-size:clamp(1.3rem,3vw,2.2rem); line-height:1.45; background:linear-gradient(135deg,#fff,var(--dim)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; max-width:760px; margin:0 auto 16px; }
+    body[dir="rtl"] .qt-txt { font-family:'Cairo',sans-serif; font-weight:700; }
+    .qt-txt::before { content:'\201C'; color:var(--cyan); -webkit-text-fill-color:var(--cyan); }
+    .qt-txt::after { content:'\201D'; color:var(--cyan); -webkit-text-fill-color:var(--cyan); }
+    .qt-auth { font-size:.72rem; color:var(--muted); letter-spacing:.18em; text-transform:uppercase; }
+    #contact { background:linear-gradient(to bottom,transparent,rgba(11,11,30,.5)); }
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:52px; }
+    .cc { background:var(--glass); border:1px solid var(--border); border-radius:var(--r); padding:26px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:13px; text-decoration:none; transition:all .4s var(--ease); position:relative; overflow:hidden; }
+    .cc::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--ca,rgba(0,229,255,.04)),transparent); opacity:0; transition:opacity .4s; }
+    .cc:hover::before { opacity:1; }
+    .cc:hover { border-color:var(--ca,rgba(0,229,255,.22)); transform:translateY(-7px); box-shadow:0 18px 52px rgba(0,0,0,.38); }
+    .cc-ico { width:52px; height:52px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; transition:all .4s; }
+    .cc-ico svg { width:24px; height:24px; }
+    .cc:hover .cc-ico { background:var(--ca,rgba(0,229,255,.1)); border-color:var(--ca,rgba(0,229,255,.28)); transform:scale(1.1) rotate(-4deg); }
+    .cc-label { font-family:'TitleFont','Arial Black',sans-serif; font-size:.95rem; color:#fff; }
+    .cc-val { font-size:.72rem; color:var(--muted); word-break:break-all; }
+    .cc-arr { color:var(--ca,var(--cyan)); opacity:0; transform:translateX(-7px); transition:all .4s; }
+    [dir="rtl"] .cc-arr { transform:translateX(7px); }
+    .cc:hover .cc-arr { opacity:1; transform:translateX(0); }
+    .cc-arr svg { width:18px; height:18px; }
+    footer { position:relative; z-index:1; padding:44px clamp(20px,5vw,72px); border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; }
+    .f-left { font-size:.72rem; color:var(--muted); }
+    .f-left strong { color:var(--cyan); font-family:'TitleFont','Arial Black',sans-serif; font-size:.88rem; display:block; margin-bottom:4px; }
+    .f-right { font-size:.68rem; color:var(--muted); letter-spacing:.09em; }
+    .btt { position:fixed; bottom:30px; right:30px; width:42px; height:42px; border-radius:50%; background:var(--glass); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--dim); z-index:500; opacity:0; transform:translateY(18px); transition:all .35s var(--ease); text-decoration:none; }
+    .btt.show { opacity:1; transform:translateY(0); }
+    .btt:hover { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 20px rgba(0,229,255,.18); }
+    [dir="rtl"] .btt { right:auto; left:30px; }
+    .btt svg { width:16px; height:16px; }
+  </style>
+</head>
+<body lang="en">
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curR"></div>
+  <div class="mglow" id="mg"></div>
+  <div class="grid-ov"></div>
+  <canvas id="pc"></canvas>
+  <a href="#hero" class="btt" id="btt" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </a>
+  <nav id="nav">
+    <a href="#hero" class="n-logo">Mr. Na3san</a>
+    <ul class="n-links">
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+      <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="#oss" data-i18n="nav_oss">Open Source</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="n-right">
+      <button class="lang-btn" id="langBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="langLbl">العربية</span>
+      </button>
+      <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+  <div class="mob-menu" id="mob">
+    <a href="#about" data-i18n="nav_about" onclick="closeMob()">About</a>
+    <a href="#skills" data-i18n="nav_skills" onclick="closeMob()">Skills</a>
+    <a href="#projects" data-i18n="nav_projects" onclick="closeMob()">Projects</a>
+    <a href="#oss" data-i18n="nav_oss" onclick="closeMob()">Open Source</a>
+    <a href="#contact" data-i18n="nav_contact" onclick="closeMob()">Contact</a>
+  </div>
+  <section id="hero">
+    <div class="blob blob-c" style="width:500px;height:500px;top:-150px;right:-80px;opacity:.13;animation-delay:0s;"></div>
+    <div class="blob blob-p" style="width:420px;height:420px;bottom:-120px;left:-80px;opacity:.11;animation-delay:-7s;"></div>
+    <div class="blob blob-k" style="width:300px;height:300px;top:40%;right:25%;opacity:.07;animation-delay:-3.5s;"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="h-greet ha ha1" data-i18n="hero_greet">Hello, World —</div>
+        <h1 class="h-name ha ha2">Mr. Na3san</h1>
+        <div class="h-type ha ha3">
+          <span class="h-pre" data-i18n="hero_pre">I am a</span>
+          <span class="h-txt" id="typeTxt"></span>
+        </div>
+        <p class="h-bio ha ha4" data-i18n="hero_bio">A passionate software developer building modern web experiences, open-source tools, and digital systems that push what's possible. From backend logic to pixel-perfect UI — precision is the craft.</p>
+        <div class="h-cta ha ha5">
+          <a href="#projects" class="btn btn-p">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+            <span data-i18n="hero_cta1">View Projects</span>
+          </a>
+          <a href="#contact" class="btn btn-g">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span data-i18n="hero_cta2">Get in Touch</span>
+          </a>
+        </div>
+      </div>
+      <div class="av-wrap ha ha3">
+        <div class="av-ring1"></div>
+        <div class="av-ring2"></div>
+        <div class="av-frame">
+          <img src="images/avatar.png" alt="Mr. Na3san" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="av-ph" style="display:none;">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(0,229,255,0.3)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+        </div>
+        <div class="av-tag t1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Full Stack
+        </div>
+        <div class="av-tag t2">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          Open Source
+        </div>
+      </div>
+    </div>
+    <div class="scroll-ind" aria-hidden="true">
+      <div class="sarr"></div>
+      <span data-i18n="hero_scroll">scroll</span>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="about">
+    <div class="blob blob-c" style="width:380px;height:380px;right:-80px;top:0;opacity:.07;animation-delay:-4s;"></div>
+    <div class="mw">
+      <div class="slabel r" data-i18n="about_lbl">About Me</div>
+      <h2 class="stitle r d1" data-i18n="about_title">Crafting Code.<br>Building Futures.</h2>
+      <div class="about-grid">
+        <div class="about-text r d2">
+          <p data-i18n="about_p1">I'm Mr. Na3san — a full stack developer who finds beauty in elegant code and purpose in tools that genuinely help people. My journey started with curiosity about how the web works and evolved into a deep commitment to building systems that are fast, reliable, and meaningful.</p>
+          <blockquote class="about-hl" data-i18n="about_q">"Code is not just instructions for a machine — it's a conversation with the future."</blockquote>
+          <p data-i18n="about_p2">I specialize in Node.js and JavaScript ecosystems, building everything from high-performance APIs to interactive frontends. I believe open source is the backbone of modern software, which is why I actively contribute to and maintain public packages on npm.</p>
+          <p data-i18n="about_p3">When I'm not writing code, I'm thinking about developer experience, system design patterns, and how to make the next project cleaner than the last.</p>
+        </div>
+        <div class="stats-grid2 r d3">
+          <div class="stat-c"><div class="stat-n ctr" data-t="5" data-s="+">0</div><div class="stat-l" data-i18n="st_yrs">Years Experience</div></div>
+          <div class="stat-c"><div class="stat-n ctr" data-t="60" data-s="+">0</div><div class="stat-l" data-i18n="st_proj">Projects Built</div></div>
+          <div class="stat-c"><div class="stat-n ctr" data-t="5">0</div><div class="stat-l" data-i18n="st_sk">Core Skills</div></div>
+          <div class="stat-c"><div class="stat-n ctr" data-t="1">0</div><div class="stat-l" data-i18n="st_npm">npm Packages</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="skills">
+    <div class="mw">
+      <div class="slabel r" data-i18n="sk_lbl">Technical Arsenal</div>
+      <h2 class="stitle r d1" data-i18n="sk_title">Skills &amp;<br>Technologies</h2>
+      <p class="ssub r d2" data-i18n="sk_sub">A curated set of tools mastered through real projects and a genuine love for the craft.</p>
+      <div class="skills-grid">
+        <div class="sk r d1" style="--sc:#3572A5">
+          <img class="sk-icon" src="icons/python.svg" alt="Python">
+          <div class="sk-name">Python</div>
+          <div class="sk-lv" data-i18n="lv_adv">Advanced</div>
+          <div class="sk-orbs"><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb"></div></div>
+        </div>
+        <div class="sk r d2" style="--sc:#f7df1e">
+          <img class="sk-icon" src="icons/javascript.svg" alt="JavaScript">
+          <div class="sk-name">JavaScript</div>
+          <div class="sk-lv" data-i18n="lv_exp">Expert</div>
+          <div class="sk-orbs"><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div></div>
+        </div>
+        <div class="sk r d3" style="--sc:#5fa04e">
+          <img class="sk-icon" src="icons/nodejs.svg" alt="Node.js">
+          <div class="sk-name">Node.js</div>
+          <div class="sk-lv" data-i18n="lv_exp">Expert</div>
+          <div class="sk-orbs"><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div></div>
+        </div>
+        <div class="sk r d4" style="--sc:#e34f26">
+          <img class="sk-icon" src="icons/html5.svg" alt="HTML5">
+          <div class="sk-name">HTML</div>
+          <div class="sk-lv" data-i18n="lv_exp">Expert</div>
+          <div class="sk-orbs"><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div></div>
+        </div>
+        <div class="sk r d5" style="--sc:#264de4">
+          <img class="sk-icon" src="icons/css3.svg" alt="CSS3">
+          <div class="sk-name">CSS</div>
+          <div class="sk-lv" data-i18n="lv_adv">Advanced</div>
+          <div class="sk-orbs"><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb on"></div><div class="orb"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="projects">
+    <div class="blob blob-p" style="width:420px;height:420px;left:-120px;top:40%;opacity:.08;animation-delay:-5s;"></div>
+    <div class="mw">
+      <div class="slabel r" data-i18n="pr_lbl">Featured Work</div>
+      <h2 class="stitle r d1" data-i18n="pr_title">Projects That<br>Define the Craft</h2>
+      <p class="ssub r d2" data-i18n="pr_sub">Real platforms built with intention — each a study in clean architecture and purposeful design.</p>
+      <div class="proj-grid">
+        <div class="proj-card r d2">
+          <div class="proj-banner">
+            <div class="proj-bg" style="--pb:linear-gradient(135deg,#050524 0%,#0a0a3a 40%,#050510 100%);"></div>
+            <div class="proj-overlay"></div>
+            <svg class="proj-ico" style="--pa:rgba(0,229,255,.55);" viewBox="0 0 56 56" fill="none"><rect x="4" y="8" width="48" height="36" rx="4" stroke="rgba(0,229,255,0.6)" stroke-width="1.5"/><polyline points="4,40 16,24 24,32 34,18 52,40" stroke="rgba(0,229,255,0.8)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="18" r="3" fill="rgba(0,229,255,0.9)"/><line x1="20" y1="48" x2="36" y2="48" stroke="rgba(0,229,255,0.4)" stroke-width="1.5" stroke-linecap="round"/><line x1="28" y1="44" x2="28" y2="48" stroke="rgba(0,229,255,0.4)" stroke-width="1.5"/></svg>
+            <div class="proj-tag" data-i18n="pr_tag1">Web Platform</div>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Quantum Code Vault</h3>
+            <p class="proj-desc" data-i18n="pr1_desc">A professional, community-driven platform built for developers to share, explore, and collaborate on code projects. The platform allows users to showcase their work, provide detailed project documentation, and share downloadable source files or code snippets directly with the community.</p>
+            <div class="proj-foot">
+              <div class="techs"><span class="tech">Node.js</span><span class="tech">JavaScript</span><span class="tech">CSS</span></div>
+              <a href="https://qdcodevault.qzz.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit Quantum Code Vault">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card r d3">
+          <div class="proj-banner">
+            <div class="proj-bg" style="--pb:linear-gradient(135deg,#05200a 0%,#0a3018 40%,#050510 100%);"></div>
+            <div class="proj-overlay"></div>
+            <svg class="proj-ico" style="--pa:rgba(16,185,129,.55);" viewBox="0 0 56 56" fill="none"><rect x="8" y="4" width="40" height="48" rx="4" stroke="rgba(16,185,129,0.6)" stroke-width="1.5"/><line x1="16" y1="16" x2="40" y2="16" stroke="rgba(16,185,129,0.8)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="24" x2="40" y2="24" stroke="rgba(16,185,129,0.6)" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="32" x2="32" y2="32" stroke="rgba(16,185,129,0.5)" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="40" r="8" fill="rgba(16,185,129,0.15)" stroke="rgba(16,185,129,0.7)" stroke-width="1.5"/><polyline points="34,40 37,43 42,37" stroke="rgba(16,185,129,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="proj-tag" data-i18n="pr_tag2">Web Platform</div>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Nutrafittx</h3>
+            <p class="proj-desc" data-i18n="pr2_desc">A comprehensive health and fitness platform dedicated to helping users achieve their physical goals through personalized nutrition plans, structured workout training, and result-driven tracking systems.</p>
+            <div class="proj-foot">
+              <div class="techs"><span class="tech">Node.js</span><span class="tech">JavaScript</span><span class="tech">CSS</span></div>
+              <a href="https://nutrafittx.qzz.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit Nutrafittx">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="oss">
+    <div class="mw">
+      <div class="slabel r" data-i18n="oss_lbl">Open Source</div>
+      <h2 class="stitle r d1" data-i18n="oss_title">Giving Back to<br>the Community</h2>
+      <div class="oss-card r d2">
+        <div class="oss-hd">
+          <span class="oss-badge">npm package</span>
+          <div class="oss-pkg">qeed</div>
+        </div>
+        <p class="oss-desc" data-i18n="oss_desc"><strong>qeed</strong> is an open-source npm package developed and maintained by Mr. Na3san — built with care for the developer community. Clean API, thoughtful design, and a commitment to reliability. Whether you're building small utilities or large-scale systems, qeed fits naturally into your workflow.</p>
+        <div class="oss-links">
+          <a href="https://npmjs.com/package/qeed" target="_blank" rel="noopener" class="btn btn-p btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span data-i18n="oss_npm">View on npm</span>
+          </a>
+          <a href="https://github.com/mr-na3san/qeed" target="_blank" rel="noopener" class="btn btn-g btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span data-i18n="oss_gh">GitHub Repo</span>
+          </a>
+          <a href="https://mr-na3san.github.io/qeed-docs" target="_blank" rel="noopener" class="btn btn-g btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span data-i18n="oss_docs">Docs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="phil">
+    <div class="mw">
+      <div class="slabel r" data-i18n="ph_lbl">Development Principles</div>
+      <h2 class="stitle r d1" data-i18n="ph_title">How I Think<br>About Code</h2>
+      <div class="prin-grid">
+        <div class="prin r d1" style="--pc:var(--cyan)"><div class="prin-num">01</div><h3 class="prin-title" data-i18n="ph1_t">Clarity Over Cleverness</h3><p class="prin-txt" data-i18n="ph1_d">Code is read far more than it's written. I write for the next developer — including future me — choosing readability over showing off.</p></div>
+        <div class="prin r d2" style="--pc:var(--purple)"><div class="prin-num">02</div><h3 class="prin-title" data-i18n="ph2_t">Ship, Then Refine</h3><p class="prin-txt" data-i18n="ph2_d">Perfect is the enemy of shipped. I believe in getting working software into the world, gathering real feedback, and iterating with purpose.</p></div>
+        <div class="prin r d3" style="--pc:var(--pink)"><div class="prin-num">03</div><h3 class="prin-title" data-i18n="ph3_t">Open Source Is Infrastructure</h3><p class="prin-txt" data-i18n="ph3_d">The web runs on shared work. I contribute to public packages because the rising tide lifts all boats. Every maintained package is a gift to the ecosystem.</p></div>
+        <div class="prin r d4" style="--pc:var(--green)"><div class="prin-num">04</div><h3 class="prin-title" data-i18n="ph4_t">Performance Is a Feature</h3><p class="prin-txt" data-i18n="ph4_d">Slow software is broken software. I optimize for real-world conditions because performance is the difference between a tool people use and one they abandon.</p></div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="tl">
+    <div class="mw">
+      <div class="slabel r" data-i18n="tl_lbl">Journey</div>
+      <h2 class="stitle r d1" data-i18n="tl_title">The Path Here</h2>
+      <div class="tl-wrap">
+        <div class="tl-line"></div>
+        <div class="tl-item r d1"><div class="tl-dot"></div><div class="tl-yr" data-i18n="tl1_y">Early Days</div><h3 class="tl-title" data-i18n="tl1_t">The First Lines</h3><p class="tl-desc" data-i18n="tl1_d">Discovered programming through curiosity — wrote the first HTML page, saw it render in a browser, and never looked back. The spark was immediate.</p></div>
+        <div class="tl-item r d2"><div class="tl-dot" style="background:var(--purple);box-shadow:0 0 14px var(--purple);"></div><div class="tl-yr" data-i18n="tl2_y">Growth</div><h3 class="tl-title" data-i18n="tl2_t">Mastering the Stack</h3><p class="tl-desc" data-i18n="tl2_d">Dived deep into JavaScript, Node.js, and Python. Built dozens of personal projects — APIs, bots, tools — learning by shipping rather than studying in isolation.</p></div>
+        <div class="tl-item r d3"><div class="tl-dot" style="background:var(--pink);box-shadow:0 0 14px var(--pink);"></div><div class="tl-yr" data-i18n="tl3_y">Open Source</div><h3 class="tl-title" data-i18n="tl3_t">Publishing qeed</h3><p class="tl-desc" data-i18n="tl3_d">Released the qeed npm package — a meaningful step from consumer to contributor. First public library, real users, real responsibility.</p></div>
+        <div class="tl-item r d4"><div class="tl-dot" style="background:var(--green);box-shadow:0 0 14px var(--green);"></div><div class="tl-yr" data-i18n="tl4_y">Present</div><h3 class="tl-title" data-i18n="tl4_t">Building at Scale</h3><p class="tl-desc" data-i18n="tl4_d">Developing production web platforms, managing communities, and pushing the boundaries of modern web technologies.</p></div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="stack">
+    <div class="mw">
+      <div class="slabel r" data-i18n="st_lbl">Technology Stack</div>
+      <h2 class="stitle r d1" data-i18n="st_title">Tools of the Trade</h2>
+      <div class="stack-wrap r d2">
+        <span class="pill" style="--pc:#f7df1e"><span class="dot"></span>JavaScript</span>
+        <span class="pill" style="--pc:#68a063"><span class="dot"></span>Node.js</span>
+        <span class="pill" style="--pc:#3572A5"><span class="dot"></span>Python</span>
+        <span class="pill" style="--pc:#e34f26"><span class="dot"></span>HTML5</span>
+        <span class="pill" style="--pc:#264de4"><span class="dot"></span>CSS3</span>
+        <span class="pill" style="--pc:#cc3534"><span class="dot"></span>npm</span>
+        <span class="pill" style="--pc:#f05032"><span class="dot"></span>Git</span>
+        <span class="pill" style="--pc:#aaa"><span class="dot"></span>GitHub</span>
+        <span class="pill" style="--pc:#00b4d8"><span class="dot"></span>REST APIs</span>
+        <span class="pill" style="--pc:#00e5ff"><span class="dot"></span>JSON</span>
+        <span class="pill" style="--pc:#a855f7"><span class="dot"></span>WebSockets</span>
+        <span class="pill" style="--pc:#10b981"><span class="dot"></span>CLI Tools</span>
+        <span class="pill" style="--pc:#06b6d4"><span class="dot"></span>Linux</span>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="stats">
+    <div class="mw">
+      <div class="slabel r" data-i18n="num_lbl">By the Numbers</div>
+      <h2 class="stitle r d1" data-i18n="num_title">The Work in Data</h2>
+      <div class="ctr-grid">
+        <div class="ctr-c r d1"><div class="ctr-n ctr2" data-t="5" data-s="+">0<span class="cs">+</span></div><div class="ctr-l" data-i18n="c_yrs">Years Coding</div></div>
+        <div class="ctr-c r d2"><div class="ctr-n ctr2" data-t="60" data-s="+">0<span class="cs">+</span></div><div class="ctr-l" data-i18n="c_proj">Projects Shipped</div></div>
+        <div class="ctr-c r d3"><div class="ctr-n ctr2" data-t="85" data-s="K+">0<span class="cs">K+</span></div><div class="ctr-l" data-i18n="c_lines">Lines of Code</div></div>
+        <div class="ctr-c r d4"><div class="ctr-n ctr2" data-t="1">0</div><div class="ctr-l" data-i18n="c_npm">npm Package</div></div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="focus">
+    <div class="mw">
+      <div class="slabel r" data-i18n="ff_lbl">Right Now</div>
+      <h2 class="stitle r d1" data-i18n="ff_title">Current Focus &amp;<br>Fun Facts</h2>
+      <div class="focus-grid">
+        <div class="focus-c r d2">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+            <span data-i18n="ff_foc">Currently Working On</span>
+          </h3>
+          <ul class="fl">
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fc1">Expanding the qeed package with new utilities</span></li>
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fc2">Building production-grade Node.js architectures</span></li>
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fc3">Deep-diving into system design patterns</span></li>
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fc4">Growing an open-source community on Discord</span></li>
+          </ul>
+        </div>
+        <div class="focus-c r d3">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span data-i18n="ff_fun">Fun Facts</span>
+          </h3>
+          <ul class="fl">
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fn1">I think in functions, dream in loops</span></li>
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fn2">My commit messages tell a better story than most novels</span></li>
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fn3">I once debugged for 6 hours — the fix was one character</span></li>
+            <li><svg class="fl-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span data-i18n="fn4">Every great product starts with a well-structured README</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="qt">
+    <div class="mw">
+      <div class="qt-inner r">
+        <p class="qt-txt" data-i18n="qt_txt">Any fool can write code that a computer can understand. Good programmers write code that humans can understand.</p>
+        <div class="qt-auth">— Martin Fowler</div>
+      </div>
+    </div>
+  </section>
+  <hr class="sep">
+  <section id="contact">
+    <div class="blob blob-c" style="width:420px;height:420px;right:-80px;bottom:-80px;opacity:.07;animation-delay:-2s;"></div>
+    <div class="mw">
+      <div class="slabel r" data-i18n="ct_lbl">Get in Touch</div>
+      <h2 class="stitle r d1" data-i18n="ct_title">Let's Build<br>Something Together</h2>
+      <p class="ssub r d2" data-i18n="ct_sub">Whether you have a project in mind, a question about open source, or just want to say hello — I'm always open for a conversation.</p>
+      <div class="contact-grid">
+        <a href="https://github.com/mr-na3san" target="_blank" rel="noopener" class="cc r d1" style="--ca:rgba(180,180,255,.28);">
+          <div class="cc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(200,200,255,0.8)" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+          <div class="cc-label">GitHub</div>
+          <div class="cc-val">mr-na3san</div>
+          <div class="cc-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </a>
+        <a href="https://discord.gg/6nQcKNcybu" target="_blank" rel="noopener" class="cc r d2" style="--ca:rgba(88,101,242,.4);">
+          <div class="cc-ico"><svg viewBox="0 0 24 24" fill="rgba(88,101,242,0.8)"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></div>
+          <div class="cc-label">Discord</div>
+          <div class="cc-val" data-i18n="dc_val">Community Server</div>
+          <div class="cc-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </a>
+        <a href="https://wa.me/201005868218" target="_blank" rel="noopener" class="cc r d3" style="--ca:rgba(37,211,102,.35);">
+          <div class="cc-ico"><svg viewBox="0 0 24 24" fill="rgba(37,211,102,0.8)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></div>
+          <div class="cc-label">WhatsApp</div>
+          <div class="cc-val">+201005868218</div>
+          <div class="cc-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </a>
+        <a href="mailto:mrna3san@outlook.com" class="cc r d4" style="--ca:rgba(0,120,212,.35);">
+          <div class="cc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,120,212,0.8)" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="cc-label">Email</div>
+          <div class="cc-val">mrna3san@outlook.com</div>
+          <div class="cc-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="f-left"><strong>Mr. Na3san</strong><span data-i18n="ft_copy">© 2025 — All rights reserved.</span></div>
+    <div class="f-right"><span data-i18n="ft_craft">Crafted with code &amp; precision</span></div>
+  </footer>
+  <script>
+  (function(){
+    'use strict';
+    const T = {
+      en:{
+        nav_about:'About', nav_skills:'Skills', nav_projects:'Projects', nav_oss:'Open Source', nav_contact:'Contact',
+        hero_greet:'Hello, World —', hero_pre:'I am a',
+        hero_bio:"A passionate software developer building modern web experiences, open-source tools, and digital systems that push what's possible. From backend logic to pixel-perfect UI — precision is the craft.",
+        hero_cta1:'View Projects', hero_cta2:'Get in Touch', hero_scroll:'scroll',
+        about_lbl:'About Me', about_title:'Crafting Code.<br>Building Futures.',
+        about_p1:"I'm Mr. Na3san — a full stack developer who finds beauty in elegant code and purpose in tools that genuinely help people. My journey started with curiosity about how the web works and evolved into a deep commitment to building systems that are fast, reliable, and meaningful.",
+        about_q:'"Code is not just instructions for a machine — it\'s a conversation with the future."',
+        about_p2:'I specialize in Node.js and JavaScript ecosystems, building everything from high-performance APIs to interactive frontends. I believe open source is the backbone of modern software, which is why I actively contribute to and maintain public packages on npm.',
+        about_p3:"When I'm not writing code, I'm thinking about developer experience, system design patterns, and how to make the next project cleaner than the last.",
+        st_yrs:'Years Experience', st_proj:'Projects Built', st_sk:'Core Skills', st_npm:'npm Packages',
+        sk_lbl:'Technical Arsenal', sk_title:'Skills &<br>Technologies', sk_sub:"A curated set of tools mastered through real projects and a genuine love for the craft.",
+        lv_adv:'Advanced', lv_exp:'Expert',
+        pr_lbl:'Featured Work', pr_title:'Projects That<br>Define the Craft', pr_sub:'Real platforms built with intention — each a study in clean architecture and purposeful design.',
+        pr_tag1:'Web Platform', pr_tag2:'Web Platform',
+        pr1_desc:'A professional, community-driven platform built for developers to share, explore, and collaborate on code projects. The platform allows users to showcase their work, provide detailed project documentation, and share downloadable source files or code snippets directly with the community.',
+        pr2_desc:'A comprehensive health and fitness platform dedicated to helping users achieve their physical goals through personalized nutrition plans, structured workout training, and result-driven tracking systems.',
+        oss_lbl:'Open Source', oss_title:'Giving Back to<br>the Community',
+        oss_desc:'<strong>qeed</strong> is an open-source npm package developed and maintained by Mr. Na3san — built with care for the developer community. Clean API, thoughtful design, and a commitment to reliability. Whether you\'re building small utilities or large-scale systems, qeed fits naturally into your workflow.',
+        oss_npm:'View on npm', oss_gh:'GitHub Repo', oss_docs:'Docs',
+        ph_lbl:'Development Principles', ph_title:'How I Think<br>About Code',
+        ph1_t:'Clarity Over Cleverness', ph1_d:"Code is read far more than it's written. I write for the next developer — including future me — choosing readability over showing off.",
+        ph2_t:'Ship, Then Refine', ph2_d:'Perfect is the enemy of shipped. I believe in getting working software into the world, gathering real feedback, and iterating with purpose.',
+        ph3_t:'Open Source Is Infrastructure', ph3_d:'The web runs on shared work. I contribute to public packages because the rising tide lifts all boats. Every maintained package is a gift to the ecosystem.',
+        ph4_t:'Performance Is a Feature', ph4_d:'Slow software is broken software. I optimize for real-world conditions because performance is the difference between a tool people use and one they abandon.',
+        tl_lbl:'Journey', tl_title:'The Path Here',
+        tl1_y:'Early Days', tl1_t:'The First Lines', tl1_d:'Discovered programming through curiosity — wrote the first HTML page, saw it render in a browser, and never looked back. The spark was immediate.',
+        tl2_y:'Growth', tl2_t:'Mastering the Stack', tl2_d:'Dived deep into JavaScript, Node.js, and Python. Built dozens of personal projects — APIs, bots, tools — learning by shipping rather than studying in isolation.',
+        tl3_y:'Open Source', tl3_t:'Publishing qeed', tl3_d:'Released the qeed npm package — a meaningful step from consumer to contributor. First public library, real users, real responsibility.',
+        tl4_y:'Present', tl4_t:'Building at Scale', tl4_d:'Developing production web platforms, managing communities, and pushing the boundaries of modern web technologies.',
+        st_lbl:'Technology Stack', st_title:'Tools of the Trade',
+        num_lbl:'By the Numbers', num_title:'The Work in Data',
+        c_yrs:'Years Coding', c_proj:'Projects Shipped', c_lines:'Lines of Code', c_npm:'npm Package',
+        ff_lbl:'Right Now', ff_title:'Current Focus &<br>Fun Facts',
+        ff_foc:'Currently Working On', ff_fun:'Fun Facts',
+        fc1:'Expanding the qeed package with new utilities', fc2:'Building production-grade Node.js architectures',
+        fc3:'Deep-diving into system design patterns', fc4:'Growing an open-source community on Discord',
+        fn1:'I think in functions, dream in loops', fn2:'My commit messages tell a better story than most novels',
+        fn3:'I once debugged for 6 hours — the fix was one character', fn4:'Every great product starts with a well-structured README',
+        qt_txt:'Any fool can write code that a computer can understand. Good programmers write code that humans can understand.',
+        ct_lbl:'Get in Touch', ct_title:"Let's Build<br>Something Together",
+        ct_sub:"Whether you have a project in mind, a question about open source, or just want to say hello — I'm always open for a conversation.",
+        dc_val:'Community Server',
+        ft_copy:'© 2025 — All rights reserved.', ft_craft:'Crafted with code & precision',
+      },
+      ar:{
+        nav_about:'عني', nav_skills:'المهارات', nav_projects:'المشاريع', nav_oss:'المصدر المفتوح', nav_contact:'تواصل',
+        hero_greet:'أهلاً بالعالم —', hero_pre:'أنا',
+        hero_bio:'مطور برمجيات شغوف يبني تجارب ويب حديثة وأدوات مفتوحة المصدر وأنظمة رقمية تتخطى حدود الممكن. من منطق الخادم إلى واجهات مثالية — الدقة هي الحرفة.',
+        hero_cta1:'استعرض المشاريع', hero_cta2:'تواصل معي', hero_scroll:'مرر للأسفل',
+        about_lbl:'عني', about_title:'صياغة الكود.<br>بناء المستقبل.',
+        about_p1:'أنا Mr. Na3san — مطور متكامل يجد الجمال في الكود الأنيق والهدف في الأدوات التي تُحدث فرقاً. بدأت رحلتي بفضول حول الويب وتطورت إلى التزام ببناء أنظمة سريعة وموثوقة وذات معنى.',
+        about_q:'"الكود ليس مجرد تعليمات للآلة — إنه حوار مع المستقبل."',
+        about_p2:'أتخصص في Node.js وJavaScript، وأبني من واجهات برمجية عالية الأداء إلى واجهات أمامية تفاعلية. أؤمن بأن المصدر المفتوح هو العمود الفقري للبرمجيات.',
+        about_p3:'حين لا أكتب كوداً، أفكر في تجربة المطور وأنماط تصميم الأنظمة.',
+        st_yrs:'سنوات خبرة', st_proj:'مشروع مبني', st_sk:'مهارات أساسية', st_npm:'حزمة npm',
+        sk_lbl:'الترسانة التقنية', sk_title:'المهارات &<br>التقنيات', sk_sub:'مجموعة مختارة من الأدوات المتقنة عبر مشاريع حقيقية وحب صادق للحرفة.',
+        lv_adv:'متقدم', lv_exp:'خبير',
+        pr_lbl:'أعمال مميزة', pr_title:'مشاريع تُعرِّف<br>الحرفة', pr_sub:'منصات حقيقية بُنيت بقصد — كل منها دراسة في بنية نظيفة وتصميم هادف.',
+        pr_tag1:'منصة ويب', pr_tag2:'منصة ويب',
+        pr1_desc:'منصة مجتمعية احترافية مبنية للمطورين لمشاركة مشاريعهم، واستكشاف أعمال الآخرين، والتعاون على مشاريع برمجية. تتيح للمستخدمين عرض أعمالهم وتوثيقها ومشاركة ملفاتهم المصدرية أو مقاطع الكود مباشرة مع المجتمع.',
+        pr2_desc:'منصة صحية وترفيهية شاملة تساعد المستخدمين على تحقيق أهدافهم الجسدية من خلال خطط تغذية مخصصة وبرامج تدريب منظمة وأنظمة تتبع قائمة على النتائج.',
+        oss_lbl:'المصدر المفتوح', oss_title:'العطاء للمجتمع<br>المبرمج',
+        oss_desc:'<strong>qeed</strong> حزمة npm مفتوحة المصدر طورها Mr. Na3san ويحافظ عليها. واجهة برمجية نظيفة وتصميم مدروس والتزام بالموثوقية.',
+        oss_npm:'عرض على npm', oss_gh:'مستودع GitHub', oss_docs:'التوثيق',
+        ph_lbl:'مبادئ التطوير', ph_title:'كيف أفكر<br>في الكود',
+        ph1_t:'الوضوح على الذكاء', ph1_d:'الكود يُقرأ أكثر بكثير مما يُكتب. أكتب للمطور التالي مفضلاً القابلية للقراءة.',
+        ph2_t:'اشحن، ثم أتقن', ph2_d:'الكمال عدو الإنجاز. أؤمن بإيصال البرمجيات للعالم وجمع التغذية الراجعة الحقيقية.',
+        ph3_t:'المصدر المفتوح بنية تحتية', ph3_d:'الويب يعمل بالعمل المشترك. أساهم في الحزم العامة لأن المد الصاعد يرفع جميع القوارب.',
+        ph4_t:'الأداء ميزة', ph4_d:'البرمجيات البطيئة معطوبة. أُحسِّن للظروف الحقيقية لأن الأداء هو الفرق بين أداة يستخدمها الناس وأخرى يتركونها.',
+        tl_lbl:'الرحلة', tl_title:'الطريق إلى هنا',
+        tl1_y:'البدايات', tl1_t:'أولى السطور', tl1_d:'اكتشفت البرمجة من خلال الفضول — كتبت أول صفحة HTML ورأيتها تُعرض في المتصفح ولم أنظر للوراء قط.',
+        tl2_y:'النمو', tl2_t:'إتقان المكدس', tl2_d:'غُصت عميقاً في JavaScript وNode.js وPython. بنيت عشرات المشاريع الشخصية — التعلم بالشحن.',
+        tl3_y:'المصدر المفتوح', tl3_t:'نشر qeed', tl3_d:'أصدرت حزمة qeed على npm — خطوة مهمة من مستهلك إلى مساهم.',
+        tl4_y:'الحاضر', tl4_t:'البناء على نطاق واسع', tl4_d:'تطوير منصات ويب للإنتاج وإدارة المجتمعات والاستمرار في دفع حدود الممكن.',
+        st_lbl:'المكدس التقني', st_title:'أدوات الحرفة',
+        num_lbl:'بالأرقام', num_title:'العمل في بيانات',
+        c_yrs:'سنوات برمجة', c_proj:'مشروع منجز', c_lines:'أسطر كود', c_npm:'حزمة npm',
+        ff_lbl:'الآن', ff_title:'التركيز الحالي &<br>حقائق ممتعة',
+        ff_foc:'أعمل حالياً على', ff_fun:'حقائق ممتعة',
+        fc1:'توسيع حزمة qeed بأدوات مساعدة جديدة', fc2:'بناء بنيات Node.js على مستوى الإنتاج',
+        fc3:'التعمق في أنماط تصميم الأنظمة', fc4:'تنمية مجتمع مفتوح المصدر على Discord',
+        fn1:'أفكر بالدوال وأحلم بالحلقات', fn2:'رسائل كوميتاتي تروي قصة أفضل من معظم الروايات',
+        fn3:'أمضيت مرة 6 ساعات في تصحيح خطأ — الإصلاح كان حرفاً واحداً', fn4:'كل منتج رائع يبدأ بـ README منظم',
+        qt_txt:'أي أحمق يستطيع كتابة كود تفهمه الحاسوب. المبرمجون الجيدون يكتبون كوداً يفهمه البشر.',
+        ct_lbl:'تواصل معي', ct_title:'لنبني<br>شيئاً معاً',
+        ct_sub:'سواء كان لديك مشروع أو سؤال عن المصدر المفتوح أو تريد فقط قول مرحباً — أنا دائماً منفتح.',
+        dc_val:'سيرفر المجتمع',
+        ft_copy:'© 2025 — جميع الحقوق محفوظة.', ft_craft:'مصنوع بالكود والدقة',
+      }
+    };
+
+    const WORDS = {
+      en:['Full Stack Developer','Node.js Developer','JavaScript Enthusiast','Python Programmer','Open Source Creator','npm Package Author','Creative Problem Solver','Building Digital Experiences'],
+      ar:['مطور متكامل','مطور Node.js','عاشق JavaScript','مبرمج Python','منشئ مصدر مفتوح','مؤلف حزمة npm','حلّال مشكلات إبداعي','بانٍ للتجارب الرقمية']
+    };
+    let lang='en', ti=0, ci=0, del=false;
+    const tEl = document.getElementById('typeTxt');
+    function type(){
+      const w=WORDS[lang][ti%WORDS[lang].length];
+      if(del){ tEl.textContent=w.slice(0,--ci); if(ci===0){del=false;ti++;setTimeout(type,380);return;} setTimeout(type,55); }
+      else { tEl.textContent=w.slice(0,++ci); if(ci===w.length){del=true;setTimeout(type,1700);return;} setTimeout(type,85); }
+    }
+    setTimeout(type,600);
+
+    function setLang(l){
+      lang=l; ti=0; ci=0; del=false;
+      document.documentElement.lang=l;
+      document.documentElement.dir=l==='ar'?'rtl':'ltr';
+      document.body.setAttribute('dir',l==='ar'?'rtl':'ltr');
+      document.body.setAttribute('lang',l);
+      document.getElementById('langLbl').textContent=l==='en'?'العربية':'English';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k=el.getAttribute('data-i18n');
+        if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+      });
+    }
+    document.getElementById('langBtn').addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
+
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>{
+      nav.classList.toggle('scrolled',scrollY>55);
+      document.getElementById('btt').classList.toggle('show',scrollY>380);
+    },{passive:true});
+
+    const hbg=document.getElementById('hbg'), mob=document.getElementById('mob');
+    hbg.addEventListener('click',()=>{hbg.classList.toggle('open');mob.classList.toggle('open');});
+    window.closeMob=()=>{hbg.classList.remove('open');mob.classList.remove('open');};
+
+    const cur=document.getElementById('cur'), curR=document.getElementById('curR');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
+    (function loop(){
+      cur.style.cssText=`left:${mx}px;top:${my}px`;
+      rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+      curR.style.cssText=`left:${rx}px;top:${ry}px`;
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a,button,.sk,.proj-card,.cc,.pill').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cur.classList.add('big');curR.classList.add('big');});
+      el.addEventListener('mouseleave',()=>{cur.classList.remove('big');curR.classList.remove('big');});
+    });
+
+    const mg=document.getElementById('mg');
+    document.addEventListener('mousemove',e=>{mg.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;},{passive:true});
+
+    const cv=document.getElementById('pc'), cx=cv.getContext('2d');
+    let W,H,pts=[];
+    function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+    resize(); window.addEventListener('resize',resize,{passive:true});
+    const N=Math.min(55,Math.floor(innerWidth/20));
+    for(let i=0;i<N;i++) pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.2+.3,dx:(Math.random()-.5)*.25,dy:-(Math.random()*.35+.08),a:Math.random()*.45+.1,c:Math.random()>.5?'0,229,255':'168,85,247'});
+    (function draw(){
+      cx.clearRect(0,0,W,H);
+      pts.forEach(p=>{
+        cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        cx.fillStyle=`rgba(${p.c},${p.a})`;cx.fill();
+        p.x+=p.dx;p.y+=p.dy;
+        if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+        if(p.x<-4)p.x=W+4; if(p.x>W+4)p.x=-4;
+      });
+      requestAnimationFrame(draw);
+    })();
+
+    document.querySelectorAll('.btn').forEach(b=>{
+      b.addEventListener('mousemove',e=>{
+        const r=b.getBoundingClientRect();
+        b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`;
+      });
+      b.addEventListener('mouseleave',()=>{b.style.transform='';});
+    });
+
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+    },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+    document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+    const cObs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting)return;
+        const el=e.target, t=+el.dataset.t, s=el.dataset.s||'';
+        const dur=1300,st=performance.now();
+        (function step(now){
+          const p=Math.min((now-st)/dur,1), ease=1-Math.pow(1-p,3);
+          el.textContent=Math.floor(ease*t)+s;
+          if(p<1)requestAnimationFrame(step); else el.textContent=t+s;
+        })(performance.now());
+        cObs.unobserve(el);
+      });
+    },{threshold:.5});
+    document.querySelectorAll('.ctr').forEach(el=>cObs.observe(el));
+
+    const cObs2=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting)return;
+        const wrap=e.target, t=+wrap.dataset.t;
+        const suf=wrap.querySelector('.cs');
+        const dur=1400,st=performance.now();
+        (function step(now){
+          const p=Math.min((now-st)/dur,1),ease=1-Math.pow(1-p,3);
+          const v=Math.floor(ease*t);
+          if(suf) wrap.firstChild.textContent=v;
+          else wrap.textContent=v;
+          if(p<1)requestAnimationFrame(step);
+          else{ if(suf)wrap.firstChild.textContent=t; else wrap.textContent=t; }
+        })(performance.now());
+        cObs2.unobserve(wrap);
+      });
+    },{threshold:.5});
+    document.querySelectorAll('.ctr2').forEach(el=>cObs2.observe(el));
+
+  })();
+  </script>
+</body>
+</html>
